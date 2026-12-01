@@ -2,10 +2,6 @@
 
 Site institucional estático em português do Brasil. O pacote inclui a demonstração interativa, as dez gravações originais, o vídeo com trilha incorporada, as fotografias e a identidade visual. Todos os recursos da página são locais. Som e vídeo são iniciados pelo visitante.
 
-## Abrir ou publicar
-
-Extraia o ZIP e abra `index.html`. Para usar o GitHub Pages, coloque `index.html`, `style.css`, `script.js` e a pasta `assets` juntos na pasta de publicação do site. Os caminhos relativos funcionam em um domínio próprio ou em um subdiretório. Nenhuma instalação ou compilação é necessária.
-
 ## Conteúdo e créditos
 
 - Liderança indicada pela equipe: Willian Schön Lopes (CEO) e José Guilherme Pereira da Luz (CTO).
