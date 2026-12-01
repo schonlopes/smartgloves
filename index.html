@@ -1,0 +1,229 @@
+<!doctype html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#f6f8f3">
+
+  <meta name="description" content="Conheça a Smart Gloves, startup de Guarapuava que desenvolve uma luva para transformar movimentos dos dedos em mensagens de voz. Experimente as cinco mensagens do protótipo.">
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:locale" content="pt_BR">
+
+  <meta property="og:title" content="Smart Gloves · Do gesto à voz">
+
+  <meta property="og:description" content="Tecnologia assistiva criada em Guarapuava. Conheça a luva, dobre os dedos na simulação e acompanhe a pesquisa.">
+
+  <title>Smart Gloves | Tecnologia assistiva para comunicação</title>
+
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+
+  <header class="top" id="inicio">
+
+    <div class="shell top-inner">
+
+      <a class="brand" href="#inicio" aria-label="Smart Gloves, início"><img src="assets/simbolo.png" width="33" height="40" alt=""><span>Smart Gloves</span></a>
+
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+
+      <nav class="nav" id="menu" aria-label="Principal"><a href="#tecnologia">Tecnologia</a><a href="#experiencia">Demonstração</a><a href="#pesquisa">Pesquisa</a><a href="#equipe">Equipe</a><a class="nav-contact" href="#contato">Contato</a></nav>
+
+    </div>
+
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="hero-wrap">
+
+      <section class="shell hero" aria-labelledby="titulo">
+
+        <div class="herocopy">
+
+          <p class="kicker"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tecnologia assistiva</p>
+
+          <h1 id="titulo">Um gesto,<br> <em>uma voz.</em></h1>
+
+          <p class="lede">Pedir água. Dizer que algo dói. Expressar carinho. A Smart Gloves transforma o movimento dos dedos em mensagens de voz para pessoas com dificuldades de fala.</p>
+
+          <div class="actions"><a class="button" href="#experiencia"><span class="volume-icon" aria-hidden="true">◖))</span> Experimentar a luva</a><a class="text-button" href="#filme"><span class="play-icon" aria-hidden="true"></span> Ver o vídeo</a></div>
+
+        </div>
+
+        <figure class="hero-figure">
+
+          <div class="product-shot">
+
+            <img src="assets/luva-sensores.webp" alt="Protótipo preto da Smart Gloves visto de cima, com sensores sobre os dedos, fios e módulo no antebraço." fetchpriority="high" width="1200" height="1600">
+
+            <span class="product-status"><i aria-hidden="true"></i> Protótipo funcional</span>
+
+            <span class="callout" aria-hidden="true">Sensores de flexão</span>
+
+          </div>
+
+          <figcaption><span>Smart Gloves <b>/</b> Protótipo de comunicação</span><span class="fig-code" aria-hidden="true">SG</span></figcaption>
+
+        </figure>
+
+      </section>
+
+    </div>
+
+    <div class="facts">
+
+      <dl class="shell fact-grid"><div><dt>Aplicação principal</dt><dd>Comunicação Aumentativa e Alternativa</dd></div><div><dt>Origem</dt><dd>Guarapuava, Paraná</dd></div><div><dt>Estágio atual</dt><dd>Desenvolvimento e testes internos</dd></div></dl>
+
+    </div>
+
+    <section class="shell section" id="tecnologia">
+
+      <div class="section-intro"><div><p class="kicker">A tecnologia</p><h2>Como a luva<br> transforma gestos em fala</h2></div><p>Quem veste a luva pode escolher o que quer dizer mesmo quando falar é difícil. A comunicação começa com um movimento que a pessoa consegue fazer.</p></div>
+
+      <div class="steps">
+
+        <article><span class="step-index">01</span><h3>Dobrar um dedo</h3><p>Um sensor acompanha a curvatura de cada dedo. Ao flexionar o polegar, por exemplo, a pessoa aciona o comando associado a ele.</p></article>
+
+        <article><span class="step-index">02</span><h3>Selecionar a mensagem</h3><p>O circuito lê o sinal do sensor e o software identifica a frase cadastrada. No protótipo, o polegar corresponde a “Estou com sede”.</p></article>
+
+        <article><span class="step-index">03</span><h3>Fazer-se ouvir</h3><p>A mensagem aparece na tela e pode ser ouvida em voz alta. Quem acompanha a pessoa recebe um pedido claro e pode responder a ele.</p></article>
+
+      </div>
+
+    </section>
+
+    <section class="demo-band" id="experiencia" aria-labelledby="sim-title">
+      <div class="shell lab">
+        <div class="lab-intro"><div><p class="kicker">Demonstração interativa</p><h2 id="sim-title">Dobre um dedo.<br> Ouça a mensagem.</h2></div><p>Escolha a voz e toque no indicador da mão desenhada. Ele se dobra e a luva diz “Estou com fome”. Toque outra vez para estendê-lo. Cada um dos outros dedos tem sua própria frase.</p></div>
+        <div class="lab-grid">
+          <div class="hand-panel">
+            <div class="lab-label"><span>Modelo da luva</span><span>Vista dorsal</span></div>
+            <svg id="hand" viewBox="0 0 360 350" role="group" aria-label="Mão interativa com cinco dedos"><defs><pattern id="fabric" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#234e43"/><path d="M0 0L12 12M-2 10L2 14M10 -2L14 2" stroke="#315b4d" stroke-width="1"/></pattern><linearGradient id="cuff-fill" x2="0" y2="1"><stop stop-color="#1a4438"/><stop offset="1" stop-color="#102e27"/></linearGradient></defs>
+              <g aria-hidden="true"><path d="M110 142 Q124 126 142 127 L229 135 Q253 138 254 155 Q257 222 237 255 L226 284 L133 284 L120 258 Q93 245 74 208 L76 182 Q84 167 103 179 Z" fill="url(#fabric)" stroke="#163a31" stroke-width="4"/><path d="M132 267 Q176 283 231 265 L235 315 Q187 333 128 315Z" fill="url(#cuff-fill)" stroke="#193a30" stroke-width="4"/><path d="M139 302 Q182 312 226 299" fill="none" stroke="#63826e" stroke-width="2" stroke-dasharray="3 4"/><rect x="152" y="228" width="59" height="28" rx="8" fill="#16342d" stroke="#83a38b" stroke-width="1.5"/><path d="M164 242h16m6 0h12" stroke="#a4d2a8" stroke-width="3" stroke-linecap="round"/></g>
+              <g id="wires" aria-hidden="true"></g><g id="digits"></g>
+            </svg>
+            <div class="hand-bottom"><span>Arraste para flexionar</span><button type="button" id="open-hand">Abrir a mão</button></div>
+          </div>
+          <div class="control-panel demo-console">
+            <div class="readout"><div class="console-top"><span>Saída de voz</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p id="message" role="status" aria-live="polite" aria-atomic="true">Dobre um dedo</p></div>
+            <fieldset class="voices"><legend>Voz da mensagem</legend><label><input type="radio" name="voice" value="feminino" checked> Feminina</label><label><input type="radio" name="voice" value="masculino"> Masculina</label><button id="stop" type="button" disabled>Parar áudio</button></fieldset>
+            <p class="control-hint" id="como-dobrar"><strong>Experimente aos poucos.</strong> Arraste a ponta do indicador em direção à palma ou mova o controle “Indicador” até 90°. Ao ultrapassar 74° no controle, a frase aparece e toca. O mesmo dedo pode ativá-la a cada dez segundos. Para repetir antes disso, use “Ouvir novamente”.</p>
+            <div class="bend-controls" id="bend-controls" role="group" aria-label="Ajustar a flexão dos cinco dedos" aria-describedby="como-dobrar"><div class="bend-row" style="--sensor:#bb4c31"><label for="bend-1"><span class="swatch"></span><span>Polegar</span><small>Estou com sede</small></label><input id="bend-1" type="range" min="0" max="180" step="1" value="0" aria-label="Flexão do dedo polegar"><output for="bend-1">0°</output></div>
+<div class="bend-row" style="--sensor:#1467ab"><label for="bend-2"><span class="swatch"></span><span>Indicador</span><small>Estou com fome</small></label><input id="bend-2" type="range" min="0" max="180" step="1" value="0" aria-label="Flexão do dedo indicador"><output for="bend-2">0°</output></div>
+<div class="bend-row" style="--sensor:#207953"><label for="bend-3"><span class="swatch"></span><span>Médio</span><small>Preciso ir ao banheiro</small></label><input id="bend-3" type="range" min="0" max="180" step="1" value="0" aria-label="Flexão do dedo médio"><output for="bend-3">0°</output></div>
+<div class="bend-row" style="--sensor:#9a6100"><label for="bend-4"><span class="swatch"></span><span>Anular</span><small>Sinto dor</small></label><input id="bend-4" type="range" min="0" max="180" step="1" value="0" aria-label="Flexão do dedo anular"><output for="bend-4">0°</output></div>
+<div class="bend-row" style="--sensor:#8145a0"><label for="bend-5"><span class="swatch"></span><span>Mindinho</span><small>Eu te amo</small></label><input id="bend-5" type="range" min="0" max="180" step="1" value="0" aria-label="Flexão do dedo mindinho"><output for="bend-5">0°</output></div></div>
+            <p class="quiet-note" id="audio-notice" role="status"></p>
+            <noscript><p>Ative o JavaScript para mover a mão ou <a href="assets/audio/feminino/1.mp3">ouça a mensagem do polegar</a>.</p></noscript>
+          </div>
+        </div>
+        <div class="monitor" id="monitor">
+          <div class="monitor-heading"><div><p class="kicker">Monitoramento simulado</p><h3>Curvatura dos dedos</h3></div><button id="pause-chart" type="button" aria-pressed="false">Pausar gráfico</button></div>
+          <p class="chart-intro">Cada cor acompanha um dedo. O tempo avança da esquerda para a direita, com a leitura mais recente na borda direita. A altura indica a flexão, de 0° (estendido) a 180° (flexão máxima na escala do simulador). A linha horizontal tracejada indica o limiar da fala.</p>
+          <div class="plot"><canvas id="curve-chart" aria-describedby="exemplo-curva" aria-label="Histórico simulado de curvatura dos cinco dedos, em graus, nos últimos vinte segundos." role="img">As leituras atuais estão disponíveis ao lado dos controles de cada dedo.</canvas></div>
+          <div class="legend" id="legend" aria-label="Mostrar ou ocultar curvas"></div>
+          <p class="plot-note" id="chart-state">Últimos 20 segundos · Uma amostra a cada 0,5 s</p>
+          <p class="pattern-example" id="exemplo-curva"><strong>Como reconhecer um gesto na curva</strong> Dobre o indicador até 90°, segure por dois segundos e estenda-o. A linha azul sobe, forma um trecho horizontal enquanto o dedo está parado e desce quando ele volta a 0°. Use “Pausar gráfico” para examinar o desenho ou toque nos nomes da legenda para ocultar e mostrar curvas.</p>
+          <details class="sensor-details"><summary>Como a leitura vira uma mensagem?</summary><p>O protótipo usa cinco sensores. Na escala do software, uma leitura de 490 corresponde a 0° e uma de 270 a 180°. A voz é acionada quando a leitura fica abaixo de 400. O intervalo de repetição é de dez segundos para cada dedo. Se você mantiver um dedo dobrado, a fala pode se repetir após esse intervalo, mesmo que a curva continue na mesma altura. O gráfico registra os movimentos simulados na tela a cada meio segundo.</p></details>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="shell section story-grid" id="filme">
+
+      <figure class="film"><video controls playsinline preload="metadata" poster="assets/video-capa.webp" width="576" height="1024" aria-label="Demonstração das Smart Gloves em laboratório" aria-describedby="descricao-filme"><source src="assets/demonstracao.mp4" type="video/mp4"><track kind="descriptions" src="assets/cenas.vtt" srclang="pt-BR" label="Descrição das cenas"><a href="assets/demonstracao.mp4">Abrir o vídeo</a></video><figcaption>Registro de demonstração <span>12 s</span></figcaption></figure>
+
+      <div class="story-copy"><p class="kicker">A origem da Smart Gloves</p><h2>Uma ideia que<br> começou em família.</h2>
+
+        <p>Depois que o avô sofreu um AVC, José Guilherme Pereira da Luz via a família tentar descobrir onde ele sentia dor. Nas aulas de programação e robótica do Colégio Estadual Professor Pedro Carli, em Guarapuava, essa experiência deu origem à ideia da luva.</p>
+
+        <p>Com orientação do professor Willian Schön Lopes, José Guilherme desenvolveu o primeiro protótipo. Hoje, a startup reúne educação, computação e saúde para investigar como gestos simples podem apoiar conversas do dia a dia.</p>
+
+        <details><summary>Descrição do vídeo</summary><p id="descricao-filme">Quatro pessoas estão ao redor de uma mesa. Durante a apresentação, um dos participantes aponta para o material ao lado do notebook, enquanto os demais acompanham a demonstração. A demonstração é acompanhada por uma trilha instrumental eletrônica com baixo, sintetizador e percussão.</p></details>
+
+        <a class="source-link" href="https://www.parana.pr.gov.br/aen/Noticia/Aluno-de-colegio-estadual-cria-luvas-inteligentes-que-impactam-reabilitacao-e">Ler a reportagem da Agência Estadual de Notícias</a>
+
+      </div>
+
+    </section>
+
+    <div class="pale"><section class="shell section" id="pesquisa">
+
+      <div class="section-intro"><div><p class="kicker">Pesquisa e desenvolvimento</p><h2>Do laboratório<br> ao estudo com pessoas</h2></div><p>O foco da Smart Gloves é a comunicação. O registro da curvatura dos dedos também abre uma linha complementar de pesquisa em reabilitação motora.</p></div>
+
+      <div class="timeline"><article><span class="time">2024–2025</span><h3>Origem e reconhecimento</h3><p>O projeto escolar se destacou na Jornada Educatech 2024. Em 2025, a experiência ganhou repercussão na imprensa estadual.</p></article>
+
+        <article><span class="time">2026</span><h3>Protótipo em teste</h3><p>O Espaço Maker do NRE Guarapuava apoia a prototipagem e os testes internos. A equipe articula o estudo com a Clínica Escola de Fisioterapia da UNICENTRO, no campus CEDETEG.</p></article>
+
+        <article><span class="time">2027 · Planejado</span><h3>Pesquisa com usuários</h3><p>Após a aprovação ética, a equipe pretende avaliar conforto, facilidade de uso e correspondência entre o gesto e a mensagem desejada.</p></article></div>
+
+      <details class="roadmap"><summary>Disponibilidade e planos da startup</summary><div><p>O dispositivo está em desenvolvimento. A previsão de avaliar a entrada no mercado em 2028 depende dos resultados da pesquisa e dos requisitos aplicáveis.</p><p><strong>Smart Gloves Rental</strong> é a proposta de locação para ampliar o acesso à luva. <strong>Smart Gloves Connect</strong> é a plataforma planejada para personalizar mensagens e gerenciar dispositivos.</p></div></details>
+
+    </section></div>
+
+    <section id="equipe" class="shell section">
+
+      <div class="section-intro"><div><p class="kicker">Equipe</p><h2>Quem faz a Smart Gloves</h2></div></div>
+
+      <div class="leaders">
+
+        <article class="leader"><img loading="lazy" width="108" height="133" class="headshot" src="assets/ceo.webp" alt="Willian Schön Lopes"><div><p class="role">CEO · Direção executiva</p><h3>Willian Schön Lopes</h3><p>Professor e orientador do projeto desde a escola, conduz a estratégia da startup e a articulação com instituições. É mestre em Biologia Evolutiva e especialista em Gestão Educacional e Ciência de Dados com IA.</p></div></article>
+
+        <article class="leader"><img loading="lazy" width="108" height="133" class="hardware" src="assets/circuito.webp" alt="Circuito eletrônico do protótipo"><div><p class="role">CTO · Direção de tecnologia</p><h3>José Guilherme Pereira da Luz</h3><p>Criador do primeiro protótipo, desenvolve a integração entre sensores, circuito e software. É acadêmico de Ciência da Computação na UNICENTRO e bolsista de iniciação científica.</p></div></article>
+
+      </div>
+
+      <div class="support-heading"><p class="kicker">UNICENTRO</p><h3>Principais apoiadores acadêmicos</h3></div>
+
+      <div class="supporters">
+
+        <article><img loading="lazy" width="80" height="94" src="assets/sibele.webp" alt="Professora Sibele de Andrade de Melo Knaut"><div><p class="role">Departamento de Fisioterapia</p><h4>Sibele de Andrade de Melo Knaut</h4><p>Contribui com a perspectiva da reabilitação neurológica e com a preparação da pesquisa junto à Clínica Escola de Fisioterapia.</p></div></article>
+
+        <article><img loading="lazy" width="80" height="94" src="assets/richard.webp" alt="Professor Richard Aderbal Gonçalves"><div><p class="role">Departamento de Ciência da Computação</p><h4>Richard Aderbal Gonçalves</h4><p>Apoia o desenvolvimento tecnológico com experiência em sistemas embarcados e hardware reconfigurável.</p></div></article>
+
+      </div>
+
+    </section>
+
+    <section id="parcerias" class="gallery-section"><div class="shell section">
+
+      <div class="section-intro"><div><p class="kicker">Acervo do projeto</p><h2>Encontros e demonstrações</h2></div><p>Registros da equipe com estudantes, pesquisadores e representantes de instituições públicas.</p></div>
+
+      <div class="gallery" aria-label="Galeria de fotos do projeto">
+
+        <figure class="gallery-main"><img id="gallery-photo" loading="lazy" src="assets/visita-institucional.webp" alt="Participantes da visita institucional reunidos no espaço de demonstração."><div class="gallery-tools"><button type="button" id="zoom-photo">Ampliar fotografia</button></div><figcaption><span class="role" id="gallery-kind">Visita institucional</span><h3 id="gallery-title">Encontro com representantes do Paraná</h3><p id="gallery-caption">A equipe recebeu Roni Miranda Vieira, secretário de Estado da Educação, Aldo Nelson Bona, secretário de Ciência, Tecnologia e Ensino Superior, e Ademir Fanfa Ribas, vice-reitor da UNICENTRO.</p></figcaption></figure>
+
+        <div class="gallery-rail" id="gallery-rail" hidden><div class="gallery-top"><span>Fotografias</span><span id="gallery-count" aria-live="polite"></span></div><div id="thumbs"></div></div>
+
+      </div>
+
+    </div></section>
+
+    <section id="contato" class="contact"><div class="shell contact-grid"><div><p class="kicker">Parcerias e contato</p><h2>Vamos conversar<br> sobre a luva?</h2></div><div><p>Para conhecer o protótipo ou conversar sobre uma parceria, escreva diretamente a <strong>Willian Schön Lopes</strong>, CEO da Smart Gloves.</p>
+        <p class="direct-email"><a href="mailto:lopes.willian@escola.pr.gov.br">lopes.willian@escola.pr.gov.br</a></p>
+        <p>Para agendar uma visita ao Espaço Maker em Guarapuava, entre em contato com o setor pedagógico do NRE.</p><p class="contact-info"><a href="tel:+554236217659">(42) 3621-7659</a> <span>Programação Paraná · NRE Guarapuava</span></p><a class="button light" href="https://nreguarapuava.educacao.pr.gov.br/pedagogico">Consultar o contato institucional</a></div></div></section>
+
+  </main>
+  <dialog id="photo-dialog" aria-labelledby="photo-dialog-title"><header><strong id="photo-dialog-title">Fotografia</strong><button id="close-photo" type="button" autofocus>Fechar</button></header><img id="zoom-image" alt=""></dialog>
+
+  <footer><div class="shell foot"><a class="brand" href="#inicio"><img src="assets/simbolo.png" width="26" height="32" alt=""><span>Smart Gloves</span></a><span>Guarapuava · Paraná · Brasil</span><div><a href="assets/smart-gloves-logo.png" download>Baixar a logo</a><a href="https://github.com/schonlopes/smartgloves">Repositório</a></div></div></footer>
+
+</body></html>
+
