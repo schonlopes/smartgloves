@@ -8,7 +8,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="theme-color" content="#f6f8f3">
+  <meta name="theme-color" content="#191b1e">
 
   <meta name="description" content="Conheça a Smart Gloves, startup de Guarapuava que desenvolve uma luva para transformar movimentos dos dedos em mensagens de voz. Experimente as cinco mensagens do protótipo.">
 
@@ -30,19 +30,19 @@
 
 </head>
 
-<body>
+<body id="inicio">
 
   <a class="skip" href="#main">Pular para o conteúdo</a>
 
-  <header class="top" id="inicio">
+  <header class="top">
 
     <div class="shell top-inner">
 
-      <a class="brand" href="#inicio" aria-label="Smart Gloves, início"><img src="assets/simbolo.png" width="33" height="40" alt=""><span>Smart Gloves</span></a>
+      <a class="brand" href="#inicio" aria-label="Smart Gloves, início"><img class="wordmark" src="assets/marca.webp" width="660" height="279" alt="Smart Gloves"></a>
 
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menu <span class="menu-bars" aria-hidden="true"><i></i><i></i></span></button>
 
-      <nav class="nav" id="menu" aria-label="Principal"><a href="#tecnologia">Tecnologia</a><a href="#experiencia">Demonstração</a><a href="#pesquisa">Pesquisa</a><a href="#equipe">Equipe</a><a class="nav-contact" href="#contato">Contato</a></nav>
+      <nav class="nav" id="menu" aria-label="Principal"><a href="#tecnologia">Tecnologia</a><a href="#experiencia">Demonstração</a><a href="#pesquisa">Pesquisa</a><a href="#equipe">Equipe</a><a href="#parcerias">Galeria</a><a class="nav-contact" href="#contato">Contato</a></nav>
 
     </div>
 
@@ -114,8 +114,8 @@
         <div class="lab-grid">
           <div class="hand-panel">
             <div class="lab-label"><span>Modelo da luva</span><span>Vista dorsal</span></div>
-            <svg id="hand" viewBox="0 0 360 350" role="group" aria-label="Mão interativa com cinco dedos"><defs><pattern id="fabric" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#234e43"/><path d="M0 0L12 12M-2 10L2 14M10 -2L14 2" stroke="#315b4d" stroke-width="1"/></pattern><linearGradient id="cuff-fill" x2="0" y2="1"><stop stop-color="#1a4438"/><stop offset="1" stop-color="#102e27"/></linearGradient></defs>
-              <g aria-hidden="true"><path d="M110 142 Q124 126 142 127 L229 135 Q253 138 254 155 Q257 222 237 255 L226 284 L133 284 L120 258 Q93 245 74 208 L76 182 Q84 167 103 179 Z" fill="url(#fabric)" stroke="#163a31" stroke-width="4"/><path d="M132 267 Q176 283 231 265 L235 315 Q187 333 128 315Z" fill="url(#cuff-fill)" stroke="#193a30" stroke-width="4"/><path d="M139 302 Q182 312 226 299" fill="none" stroke="#63826e" stroke-width="2" stroke-dasharray="3 4"/><rect x="152" y="228" width="59" height="28" rx="8" fill="#16342d" stroke="#83a38b" stroke-width="1.5"/><path d="M164 242h16m6 0h12" stroke="#a4d2a8" stroke-width="3" stroke-linecap="round"/></g>
+            <svg id="hand" viewBox="0 0 360 350" role="group" aria-label="Mão interativa com cinco dedos"><defs><pattern id="fabric" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#f3b700"/><path d="M0 0L12 12M-2 10L2 14M10 -2L14 2" stroke="#e6a611" stroke-width="1"/></pattern><linearGradient id="cuff-fill" x2="0" y2="1"><stop stop-color="#34363b"/><stop offset="1" stop-color="#16171b"/></linearGradient></defs>
+              <g aria-hidden="true"><path d="M110 142 Q124 126 142 127 L229 135 Q253 138 254 155 Q257 222 237 255 L226 284 L133 284 L120 258 Q93 245 74 208 L76 182 Q84 167 103 179 Z" fill="url(#fabric)" stroke="#222327" stroke-width="4"/><path d="M132 267 Q176 283 231 265 L235 315 Q187 333 128 315Z" fill="url(#cuff-fill)" stroke="#242525" stroke-width="4"/><path d="M139 302 Q182 312 226 299" fill="none" stroke="#747476" stroke-width="2" stroke-dasharray="3 4"/><rect x="152" y="228" width="59" height="28" rx="8" fill="#202124" stroke="#777675" stroke-width="1.5"/><path d="M164 242h16m6 0h12" stroke="#ffcd38" stroke-width="3" stroke-linecap="round"/></g>
               <g id="wires" aria-hidden="true"></g><g id="digits"></g>
             </svg>
             <div class="hand-bottom"><span>Arraste para flexionar</span><button type="button" id="open-hand">Abrir a mão</button></div>
@@ -223,7 +223,7 @@
   </main>
   <dialog id="photo-dialog" aria-labelledby="photo-dialog-title"><header><strong id="photo-dialog-title">Fotografia</strong><button id="close-photo" type="button" autofocus>Fechar</button></header><img id="zoom-image" alt=""></dialog>
 
-  <footer><div class="shell foot"><a class="brand" href="#inicio"><img src="assets/simbolo.png" width="26" height="32" alt=""><span>Smart Gloves</span></a><span>Guarapuava · Paraná · Brasil</span><div><a href="assets/smart-gloves-logo.png" download>Baixar a logo</a><a href="https://github.com/schonlopes/smartgloves">Repositório</a></div></div></footer>
+  <footer><div class="shell foot"><a class="brand" href="#inicio"><img class="wordmark" src="assets/marca.webp" width="660" height="279" alt="Smart Gloves"></a><span>Guarapuava · Paraná · Brasil</span><div><a href="assets/smart-gloves-logo.png" download>Baixar a logo</a><a href="https://github.com/schonlopes/smartgloves">Repositório</a></div></div></footer>
 
 </body></html>
 

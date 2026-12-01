@@ -51,15 +51,15 @@ const fingers = [...document.querySelectorAll(".bend-row")].map((row, i) => {
   const title = svg("title", {}, group);
   title.textContent = name;
   const wireEnd = 160 + i*10;
-  svg("path", {d:"M "+base.x+" "+base.y+" Q "+(base.x-4)+" "+(base.y+38)+" "+wireEnd+" 228", fill:"none", stroke:"#90b99d", "stroke-width":2, "stroke-dasharray":"4 3"}, document.querySelector("#wires"));
+  svg("path", {d:"M "+base.x+" "+base.y+" Q "+(base.x-4)+" "+(base.y+38)+" "+wireEnd+" 228", fill:"none", stroke:"#5a4c22", "stroke-width":2, "stroke-dasharray":"4 3"}, document.querySelector("#wires"));
   const layers = [
     svg("path",{class:"hit",stroke:"transparent","stroke-width":Math.max(36,base.width+7)},group),
-    svg("path",{stroke:"#133b30","stroke-width":base.width+4},group),
+    svg("path",{stroke:"#252629","stroke-width":base.width+4},group),
     svg("path",{stroke:"url(#fabric)","stroke-width":base.width},group),
-    svg("path",{stroke:"#a9c4ac","stroke-width":3},group)
+    svg("path",{stroke:"#574613","stroke-width":3},group)
   ];
-  const joints = Array.from({length:2},()=>svg("circle",{r:3.6, fill:"#a6ccaa",stroke:"#315948","stroke-width":1.5},group));
-  const tip = svg("circle",{r:7.7,fill:color,stroke:"#f4f9e9","stroke-width":2.6},group);
+  const joints = Array.from({length:2},()=>svg("circle",{r:3.6, fill:"#f5d16a",stroke:"#5e4a12","stroke-width":1.5},group));
+  const tip = svg("circle",{r:7.7,fill:color,stroke:"#fffaf1","stroke-width":2.6},group);
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.textContent = name;
@@ -216,9 +216,9 @@ function paintChart() {
     ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=1;
     ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
   }
-  ctx.font="12px system-ui";ctx.fillStyle="#496253";ctx.textAlign="right";
+  ctx.font="12px system-ui";ctx.fillStyle="#565557";ctx.textAlign="right";
   for(const tick of [0,45,90,135,180]){
-    line(left,y(tick),right,y(tick),"#d7e0d4");
+    line(left,y(tick),right,y(tick),"#dedbd3");
     ctx.fillText(tick+"°",left-7,y(tick)+4);
   }
   for(const ago of [20,15,10,5,0]){
@@ -226,7 +226,7 @@ function paintChart() {
     ctx.textAlign=ago===0?"right":ago===20?"left":"center";
     ctx.fillText(ago===0?"agora":"−"+ago+" s",xx,bottom+21);
   }
-  line(left,y(degrees(threshold)),right,y(degrees(threshold)),"#77684b",[5,4]);
+  line(left,y(degrees(threshold)),right,y(degrees(threshold)),"#765c22",[5,4]);
   ctx.save();ctx.beginPath();ctx.rect(left,top-2,right-left,bottom-top+4);ctx.clip();
   const patterns=[[],[8,3],[3,2],[10,3,2,3],[2,4]];
   for(const f of fingers){
@@ -315,29 +315,70 @@ function showPhoto(index) {
 showPhoto(0);
 document.querySelector("#gallery-rail").hidden = false;
 
+const bar = document.querySelector(".top");
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#menu");
-const mobile = window.matchMedia("(max-width: 46rem)");
+const mobile = window.matchMedia("(max-width: 54rem)");
+const sections = [...menu.querySelectorAll('a[href^="#"]')].map(link=>({
+  link, section: document.getElementById(link.hash.slice(1))
+})).filter(item=>item.section);
+let lastActive;
+function updateNavigation() {
+  const line = bar.getBoundingClientRect().height + 24;
+  bar.classList.toggle("is-scrolled", scrollY > 3);
+  let active;
+  for (const item of sections) {
+    const bounds = item.section.getBoundingClientRect();
+    if (bounds.top <= line && bounds.bottom > line) active = item.link;
+  }
+  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3) {
+    active = sections[sections.length-1]?.link;
+  }
+  if (active !== lastActive) {
+    lastActive?.removeAttribute("aria-current");
+    active?.setAttribute("aria-current","location");
+    lastActive = active;
+  }
+}
 function setMenu(open) {
   menu.hidden = mobile.matches && !open;
-  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-expanded", String(mobile.matches && open));
 }
 function adaptMenu() {
   menuToggle.hidden = !mobile.matches;
   setMenu(false);
 }
-menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
-menu.addEventListener("click", event => {
-  if (event.target.closest("a") && mobile.matches) setMenu(false);
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && mobile.matches && !menu.hidden) {
+bar.classList.add("nav-ready");
+menuToggle.addEventListener("click",()=>setMenu(menu.hidden));
+menu.addEventListener("click",event=>{
+  const link=event.target.closest("a");
+  if(link && mobile.matches) {
     setMenu(false);
-    menuToggle.focus();
+    const target=document.getElementById(link.hash.slice(1));
+    if(target){target.setAttribute("tabindex","-1");target.focus({preventScroll:true});}
   }
 });
-mobile.addEventListener("change", adaptMenu);
+bar.querySelector(".brand").addEventListener("click",()=>setMenu(false));
+document.addEventListener("pointerdown",e=>{
+  if(mobile.matches && !menu.hidden && !bar.contains(e.target)) setMenu(false);
+});
+bar.addEventListener("focusout",event=>{
+  if(mobile.matches && event.relatedTarget && !bar.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && mobile.matches && !menu.hidden) {setMenu(false);menuToggle.focus();}
+});
+mobile.addEventListener("change",adaptMenu);
 adaptMenu();
+new ResizeObserver(()=>{
+  document.documentElement.style.setProperty("--header-height",bar.getBoundingClientRect().height+"px");
+  updateNavigation();
+}).observe(bar);
+window.addEventListener("scroll",updateNavigation,{passive:true});
+window.addEventListener("resize",updateNavigation);
+window.addEventListener("load",updateNavigation);
+window.addEventListener("hashchange",updateNavigation);
+updateNavigation();
 
 
 const photoDialog = document.querySelector("#photo-dialog");
