@@ -2,6 +2,14 @@
 
 Site institucional estático em português do Brasil. O pacote inclui a demonstração interativa, as dez gravações originais, o vídeo com trilha incorporada, as fotografias e a identidade visual. Todos os recursos da página são locais. A narrativa segue a sequência: tecnologia assistiva, origem, tecnologia, simulador, Maratona de Empreendedorismo Jovem, mentorias, pesquisa e desenvolvimento, modelos de negócio, acervo, equipe e contato. Som e vídeo são iniciados pelo visitante.
 
+## Como visualizar a revisão
+
+Extraia o ZIP e abra `index.html` no navegador. Para verificar todos os recursos com o mesmo comportamento do GitHub Pages, inicie um servidor estático na raiz (por exemplo, `python3 -m http.server 8080`) e abra `http://localhost:8080/`. Em alguns navegadores, as faixas VTT não carregam quando o HTML é aberto diretamente do disco; a descrição escrita continua disponível.
+
+Esta edição amplia a primeira revisão, que partiu do commit `a4a2c0a` de `schonlopes/smartgloves`. Nenhuma publicação foi feita. Para revisar ou publicar depois, compare esta cópia com a versão atual do repositório primeiro.
+
+Veja [IDENTIDADE.md](IDENTIDADE.md) para slogans, paleta e critérios editoriais da galeria.
+
 ## Conteúdo e créditos
 
 - Liderança indicada pela equipe: Willian Schön Lopes (CEO) e José Guilherme Pereira da Luz (CTO).

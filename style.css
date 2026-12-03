@@ -730,3 +730,11 @@ body {overflow-wrap:break-word;}
   .nav {gap:clamp(.55rem,1vw,1rem);}
   .nav a {font-size:.9rem;}
 }
+
+/* Três perfis de liderança, sem alterar os apoiadores acadêmicos. */
+.leaders {grid-template-columns:1fr;}
+@media(min-width:61rem) {
+  .leaders {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,3rem);}
+  .leaders .leader {grid-template-columns:minmax(0,1fr);gap:.95rem;align-content:start;}
+  .leaders .headshot {width:clamp(4.75rem,8vw,6.5rem);}
+}
