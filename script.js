@@ -1,6 +1,6 @@
 "use strict";
 
-const video = document.querySelector("video");
+const videos = [...document.querySelectorAll("video")];
 const hand = document.querySelector("#hand");
 const output = document.querySelector("#message");
 const notice = document.querySelector("#audio-notice");
@@ -13,14 +13,15 @@ const cooldown = 10000;
 const period = 500;
 const windowMs = 20000;
 const threshold = 400;
-const started = performance.now();
+const hardwareRepeat = document.querySelector("#hardware-repeat");
+const monitorDetails = document.querySelector("#monitor-details");
 const history = [];
 let pausedAt = null;
 let frozenSamples = [];
 let audio = null;
-let visibleMessageUntil = 0;
 let lastFinger = null;
 let activeLab = true;
+let activeMonitor = !("IntersectionObserver" in window);
 
 // Angles shown by the prototype are rounded estimates derived from analog readings.
 function degrees(raw) {
@@ -106,7 +107,7 @@ function stopVoice() {
 }
 function playPhrase(f) {
   stopVoice();
-  video.pause();
+  for (const video of videos) video.pause();
   const voice = document.querySelector('input[name="voice"]:checked').value;
   const path = "assets/audio/"+voice+"/"+(f.index+1)+".mp3";
   const sound = new Audio(typeof localMedia === "function" ? localMedia(path) : path);
@@ -129,20 +130,22 @@ replay.hidden=true;
 stopButton.after(replay);
 replay.addEventListener("click",()=>{if(lastFinger) playPhrase(lastFinger);});
 stopButton.addEventListener("click",stopVoice);
-video.addEventListener("play",stopVoice);
-document.querySelectorAll('input[name="voice"]').forEach(r=>r.addEventListener("change",()=>{
-  if(lastFinger && performance.now()<visibleMessageUntil) playPhrase(lastFinger);
-}));
-function trigger(f,now) {
-  if(f.raw>=threshold || now<f.blockedUntil) return;
-  f.blockedUntil=now+cooldown;
-  visibleMessageUntil=f.blockedUntil;
+for (const video of videos) video.addEventListener("play",()=>{
+  stopVoice();
+  for (const other of videos) if(other!==video) other.pause();
+});
+function announce(f) {
   lastFinger=f;
   output.textContent=f.phrase;
   replay.hidden=false;
   playPhrase(f);
 }
-function setBend(f,value) {
+function trigger(f,now) {
+  if(f.raw>=threshold || (hardwareRepeat.checked && now<f.blockedUntil)) return;
+  f.blockedUntil=now+cooldown;
+  announce(f);
+}
+function setBend(f,value,announceCrossing=true) {
   const next=Math.max(0,Math.min(180,Math.round(value)));
   const previousRaw=f.raw;
   f.angle=next;f.raw=analog(next);
@@ -154,7 +157,7 @@ function setBend(f,value) {
   f.group.setAttribute("aria-valuetext",reading+" graus");
   f.group.classList.toggle("bent",f.raw<threshold);
   pose(f);
-  if (previousRaw>=threshold && f.raw<threshold) trigger(f,performance.now());
+  if (announceCrossing && previousRaw>=threshold && f.raw<threshold) trigger(f,performance.now());
 }
 function localPoint(e) {
   return new DOMPoint(e.clientX,e.clientY).matrixTransform(hand.getScreenCTM().inverse());
@@ -190,14 +193,36 @@ for(const f of fingers) {
     if(Object.hasOwn(values,e.key)){e.preventDefault();setBend(f,values[e.key]);}
   });
 }
+function tryFinger(index) {
+  const f=fingers[index];
+  for (const other of fingers) {
+    if (other!==f) setBend(other,0,false);
+  }
+  setBend(f,90,false);
+  f.blockedUntil=performance.now()+cooldown;
+  announce(f);
+}
+document.querySelector("#guide-demo").addEventListener("click",()=>tryFinger(1));
+document.querySelector("#quick-fingers").addEventListener("click",event=>{
+  const button=event.target.closest("[data-quick-finger]");
+  if (button) tryFinger(Number(button.dataset.quickFinger));
+});
+document.querySelector("#demo-quickstart").hidden=false;
+document.querySelector("#quick-fingers").hidden=false;
+hardwareRepeat.addEventListener("change",()=>{
+  const next=performance.now()+cooldown;
+  for (const f of fingers) f.blockedUntil=f.raw<threshold?next:0;
+});
 document.querySelector("#open-hand").addEventListener("click",()=>{
-  for(const f of fingers) setBend(f,0);
+  for(const f of fingers) {setBend(f,0,false); f.blockedUntil=0;}
   stopVoice();
   output.textContent="Mão aberta";
   notice.textContent="";
-  visibleMessageUntil=0;
+  lastFinger=null;
+  replay.hidden=true;
 });
 function paintChart() {
+  if(!monitorDetails.open || !ctx)return;
   const box=plot.getBoundingClientRect();
   if(box.width<1 || box.height<1)return;
   const w=box.width,h=box.height,scale=Math.min(devicePixelRatio||1,3);
@@ -242,13 +267,16 @@ function paintChart() {
   ctx.restore();ctx.setLineDash([]);
 }
 function sample() {
-  if(document.hidden)return;
+  if(document.hidden || (!activeLab && !activeMonitor))return;
   const now=performance.now();
-  if(activeLab && video.paused) for(const f of fingers) trigger(f,now);
-  if(visibleMessageUntil && now>=visibleMessageUntil){visibleMessageUntil=0;output.textContent="Dobre um dedo";}
+  if(activeLab && hardwareRepeat.checked && videos.every(video=>video.paused)) {
+    // Avoid overlapping automatic phrases when several fingers remain folded.
+    const due=fingers.find(f=>f.raw<threshold && now>=f.blockedUntil);
+    if(due && !audio) trigger(due,now);
+  }
   history.push({t:now,angles:fingers.map(f=>degrees(f.raw))});
   while(history.length>1 && history[1].t<now-windowMs)history.shift();
-  if(pausedAt===null && activeLab)paintChart();
+  if(pausedAt===null && activeMonitor)paintChart();
 }
 const pause=document.querySelector("#pause-chart");
 pause.addEventListener("click",()=>{
@@ -260,25 +288,29 @@ pause.addEventListener("click",()=>{
   document.querySelector("#chart-state").textContent=frozen?"Gráfico pausado · Os controles da luva continuam ativos.":"Últimos 20 segundos · Uma amostra a cada 0,5 s";
   paintChart();
 });
-if("IntersectionObserver" in window) new IntersectionObserver(entries=>{
-  activeLab=entries[0].isIntersecting;
-  if(activeLab) paintChart();
-}).observe(document.querySelector("#experiencia"));
-new ResizeObserver(paintChart).observe(plot);
+if("IntersectionObserver" in window) {
+  const handVisibility=new IntersectionObserver(entries=>{
+    activeLab=entries[0].isIntersecting;
+  });
+  handVisibility.observe(document.querySelector(".lab-grid"));
+  const chartVisibility=new IntersectionObserver(entries=>{
+    activeMonitor=entries[0].isIntersecting;
+    if(activeMonitor)paintChart();
+  });
+  chartVisibility.observe(plot);
+}
+monitorDetails.addEventListener("toggle",()=>{if(monitorDetails.open){sample();paintChart();}});
+if("ResizeObserver" in window) new ResizeObserver(paintChart).observe(plot);
 sample();
 setInterval(sample,period);
 window.addEventListener("pagehide",stopVoice);
 
 
 const photos = [
-  {file:"visita-institucional", short:"Visita institucional", kind:"Visita institucional", title:"Encontro com representantes do Paraná", alt:"Grupo reunido no espaço de demonstração durante uma visita institucional.", caption:"A equipe recebeu Roni Miranda Vieira, secretário de Estado da Educação, Aldo Nelson Bona, secretário de Ciência, Tecnologia e Ensino Superior, e Ademir Fanfa Ribas, vice-reitor da UNICENTRO."},
-  {file:"demonstracao-visita", short:"A luva em uso", kind:"Tecnologia em demonstração", title:"O protótipo nas mãos de quem apresenta", alt:"Participante veste a luva amarela e estende os dedos diante de visitantes.", caption:"Durante a visita institucional, o grupo apresentou a luva amarela. Na foto, é possível ver os sensores ao longo dos dedos e o módulo preso ao antebraço."},
-  {file:"reuniao-academicos", short:"Ciência da Computação", kind:"Reunião de trabalho", title:"Desenvolvimento com acadêmicos da UNICENTRO", alt:"Acadêmicos ao redor de uma mesa de trabalho com computadores.", caption:"Acadêmicos da UNICENTRO se reúnem para discutir o funcionamento do protótipo e as próximas etapas de desenvolvimento."},
-  {file:"clinica-cedeteg", short:"Clínica Escola", kind:"Pesquisa em saúde", title:"Diálogo com a Fisioterapia no CEDETEG", alt:"Grupo reunido em uma sala da Clínica Escola de Fisioterapia.", caption:"Encontro com professores na Clínica Escola de Fisioterapia da UNICENTRO, em Guarapuava. A colaboração aproxima o desenvolvimento do dispositivo das questões de conforto, movimento e usabilidade."},
-  {file:"encontro-clinica", short:"Conversa na clínica", kind:"Reunião na UNICENTRO", title:"Apresentação na Clínica Escola", alt:"Participantes acompanham uma conversa em sala, ao redor de uma mesa com o protótipo.", caption:"Registro da reunião de trabalho na Clínica Escola de Fisioterapia do campus CEDETEG. Na mesa, o protótipo acompanha a conversa entre a equipe do projeto e profissionais da universidade."},
-  {file:"demo1", short:"Apresentação da equipe", kind:"Demonstração", title:"Apresentação do dispositivo", alt:"Participantes conversam junto à bancada onde estão a luva e o computador.", caption:"A equipe apresenta os componentes da luva junto à bancada usada para demonstrar o sistema."},
-  {file:"demo2", short:"Sensores e movimento", kind:"Demonstração", title:"Dois componentes no mesmo gesto", alt:"Pessoa mostra a luva amarela e o módulo eletrônico junto ao antebraço.", caption:"A luva reúne os sensores nos dedos e a eletrônica no antebraço. A demonstração permite ver como essas peças acompanham o movimento da mão."},
-  {file:"demo3", short:"Bancada de testes", kind:"Apresentação técnica", title:"A interface acompanha a demonstração", alt:"Grupo acompanha uma explicação diante do notebook e da luva.", caption:"Com a luva e o notebook lado a lado, os participantes acompanham a apresentação do protótipo e da sua interface."},
+  {file:"demonstracao-visita", short:"Luva em uso", kind:"Demonstração", title:"A luva amarela em uso", alt:"José Guilherme Pereira da Luz demonstra a luva amarela ao secretário de Estado da Educação do Paraná.", caption:"José Guilherme Pereira da Luz demonstra como a luva funciona ao secretário de Estado da Educação do Paraná."},
+  {file:"reuniao-academicos", short:"Desenvolvimento", kind:"Ciência da Computação", title:"Desenvolvimento com acadêmicos da UNICENTRO", alt:"Acadêmicos reunidos em uma mesa de trabalho com computadores.", caption:"A equipe discute com acadêmicos da UNICENTRO o funcionamento do protótipo e as próximas etapas de desenvolvimento."},
+  {file:"encontro-clinica", short:"Clínica Escola", kind:"Pesquisa em saúde", title:"Diálogo com a Fisioterapia no CEDETEG", alt:"Equipe e profissionais reunidos em uma sala da Clínica Escola de Fisioterapia.", caption:"A reunião na Clínica Escola de Fisioterapia da UNICENTRO aproxima o desenvolvimento do protótipo de questões de conforto e facilidade de uso."},
+  {file:"visita-institucional", short:"Visita institucional", kind:"Espaço Maker", title:"Encontro com representantes do Paraná", alt:"Grupo reunido no Espaço Maker em Guarapuava durante uma visita institucional.", caption:"A equipe recebeu Roni Miranda Vieira, secretário de Estado da Educação, Aldo Nelson Bona, secretário de Ciência, Tecnologia e Ensino Superior, e Ademir Fanfa Ribas, vice-reitor da UNICENTRO."},
 ];
 const photoImage = document.querySelector("#gallery-photo");
 const photoTitle = document.querySelector("#gallery-title");
@@ -292,7 +324,10 @@ const photoButtons = photos.map((photo, index) => {
   button.className = "thumb";
   button.setAttribute("aria-controls","gallery-photo gallery-title gallery-caption");
   const preview = document.createElement("img");
-  preview.src = "assets/" + photo.file + ".webp";
+  preview.src = "assets/thumbs/" + photo.file + ".webp";
+  preview.width = 160;
+  preview.height = 110;
+  preview.decoding = "async";
   preview.alt = "";
   preview.loading = "lazy";
   const name = document.createElement("span");
@@ -304,7 +339,9 @@ const photoButtons = photos.map((photo, index) => {
 });
 function showPhoto(index) {
   const photo = photos[index];
-  photoImage.src = "assets/" + photo.file + ".webp";
+  const source = "assets/" + photo.file + ".webp";
+  if (photoImage.getAttribute("src") !== source) photoImage.src = source;
+  document.querySelector("#zoom-photo").href = source;
   photoImage.alt = photo.alt;
   photoTitle.textContent = photo.title;
   photoKind.textContent = photo.kind;
@@ -318,7 +355,7 @@ document.querySelector("#gallery-rail").hidden = false;
 const bar = document.querySelector(".top");
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#menu");
-const mobile = window.matchMedia("(max-width: 54rem)");
+const mobile = window.matchMedia("(max-width: 76rem)");
 const sections = [...menu.querySelectorAll('a[href^="#"]')].map(link=>({
   link, section: document.getElementById(link.hash.slice(1))
 })).filter(item=>item.section);
@@ -382,9 +419,11 @@ updateNavigation();
 
 
 const photoDialog = document.querySelector("#photo-dialog");
-document.querySelector("#zoom-photo").addEventListener("click", () => {
+document.querySelector("#zoom-photo").addEventListener("click", (event) => {
+  if (typeof photoDialog.showModal !== "function" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   const full = document.querySelector("#zoom-image");
-  full.src = photoImage.src;
+  full.src = event.currentTarget.href;
   full.alt = photoImage.alt;
   document.querySelector("#photo-dialog-title").textContent = photoTitle.textContent;
   photoDialog.showModal();
